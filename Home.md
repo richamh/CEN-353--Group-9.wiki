@@ -1,5 +1,10 @@
-
-
+3 LED
+6  Resistors( 3 (330) resistors and 3 (1k) resistors)
+1 Arduino Uno
+1  Bread Board
+20 wires connected
+1 Buzzer
+1 USB
 
 
 
