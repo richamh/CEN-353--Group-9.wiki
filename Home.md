@@ -1,13 +1,8 @@
-3 LED
-6  Resistors( 3 (330) resistors and 3 (1k) resistors)
-1 Arduino Uno
-1  Bread Board
-20 wires connected
-1 Buzzer
-1 USB
+3 LED, 6  Resistors( 3 (330) resistors and 3 (1k) resistors),1 Arduino Uno ,1  Bread Board ,20 wires connected,1 Buzzer,1 USB
 
 
 
+Conclusion: Parts from an Aduino Uno Kit was connected to a breadboard in order to create a working simon says  game that would be programmed by an arduino code which included all the parts in the kit. Additionally, the  code would be where we made adjustments  to the delays, buzzer sounds, brightness of the lights, 
 
 const int resetPin = 3; const int buttonPinYellow = 2; //Yellow button to pin 2 const int buttonPinGreen = 4; //Green button to pin 4 const int buttonPinBlue = 7; //Blue button to pin 7
 
