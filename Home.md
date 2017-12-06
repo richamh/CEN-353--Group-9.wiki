@@ -28,7 +28,8 @@ int buttonStateGreen = 0; //Saves green button state int buttonStateBlue = 0; //
 
 const int buzzer = 9; //Buzzer to pin 9 int colors[20]; //Array to keep track of colors
 
-int randNumber; //Random number variable bool needGenerator = true; //Controls color generator loop bool play = false; //Controls when the game is played int lightNumber = 0; //Color counter int level = 1; //Number of colors for each level bool fail = false; //Controls Playing loop bool sound = false; //Controls Sound loop int notes[13] = {261, 247, 233, 220, 207, 196, 185, 175, 164, 155, 147, 139, 130}; //Note frequencies from C4 - C3
+int randNumber; //Random number variable bool needGenerator = true; //Controls color generator loop bool play = false; //Controls when the game is played int lightNumber = 0; //Color counter int level = 1; //Number of colors for each level bool fail = false; //Controls Playing loop bool sound = false; //Controls Sound loop 
+int notes[13] = {261, 247, 233, 220, 207, 196, 185, 175, 164, 155, 147, 139, 130}; //Note frequencies from C4 - C3
 
 void setup() { pinMode(ledPinYellow, OUTPUT); //sets yellow LED as output pinMode(ledPinGreen, OUTPUT); //sets green LED as output pinMode(ledPinBlue, OUTPUT); //sets blue LED as output
 
@@ -81,21 +82,95 @@ if (lightNumber < level)
 needGenerator = false;       //prevents loop from being repeated
 play = true;
 lightNumber = 0;       //Resets lightNumber
-} //End generator Loop if (fail == false && play == true) //Playing Loop {
+} //End generator Loop if (fail == false && play == true) //Playing Loop 
+ {
 
   buttonStateYellow = digitalRead(buttonPinYellow); //Reads yellow button
   buttonStateGreen = digitalRead(buttonPinGreen);  //Reads green button
   buttonStateBlue = digitalRead(buttonPinBlue);   //Reads blue button
-if (buttonStateYellow == LOW) {
-digitalWrite(ledPinYellow, HIGH); //Turns on yellow LED tone(buzzer,261); //Sends middle C sound signal delay(500); //Delays half a second noTone(buzzer); //Turns off tone digitalWrite(ledPinYellow, LOW); if (colors[lightNumber] != 1) { sound = true; //turns on Sound Loop fail = true; //Checks to see if correct } lightNumber++; //Increases counter
+
+
+if (buttonStateYellow == LOW)
+ {
+digitalWrite(ledPinYellow, HIGH); //Turns on yellow LED tone(buzzer,261); //Sends middle C sound signal delay(500); //Delays half a second 
+noTone(buzzer); //Turns off tone 
+digitalWrite(ledPinYellow, LOW);
+ if (colors[lightNumber] != 1) 
+{ 
+sound = true; //turns on Sound Loop 
+fail = true; //Checks to see if correct
+ }
+ lightNumber++; //Increases counter
 }
-if (buttonStateGreen == LOW) { digitalWrite(ledPinGreen, HIGH); //Turns on green LED tone(buzzer, 329); //Sends one octave above middle C sound signal delay(500); //Delays half a second noTone(buzzer); //Turns off tone digitalWrite(ledPinGreen, LOW); if (colors[lightNumber] != 2) { sound = true; //Turns on sound Loop fail = true; //Checks to see if correct color } lightNumber++; //Increases counter } if (buttonStateBlue == LOW) { digitalWrite(ledPinBlue, HIGH); //Turns on blue LED tone(buzzer, 392); //Sends two octaves above middle C sound signal delay(500); //Delays half a second noTone(buzzer); //Turns off tone digitalWrite(ledPinBlue, LOW); if (colors[lightNumber] != 3) { sound = true; //Turns on Sound loop fail = true; //Checks to see if correct color } lightNumber++; //Increases counter } if (lightNumber == level) { needGenerator = true; play = false; level++; lightNumber = 0; delay(1000); } } //End Playing Loop
+if (buttonStateGreen == LOW)
+ { 
+
+digitalWrite(ledPinGreen, HIGH); //Turns on green LED 
+tone(buzzer, 329); //Sends one octave above middle C sound signal
+ delay(500); //Delays half a second 
+noTone(buzzer); //Turns off tone 
+digitalWrite(ledPinGreen, LOW);
+ if (colors[lightNumber] != 2)
+ {
+ sound = true; //Turns on sound Loop
+ fail = true; //Checks to see if correct color
+ }
+ lightNumber++; //Increases counter
+ }
+ if (buttonStateBlue == LOW)
+ {
+
+ digitalWrite(ledPinBlue, HIGH); //Turns on blue LED
+ tone(buzzer, 392); //Sends two octaves above middle C sound signal
+ delay(500); //Delays half a second
+ noTone(buzzer); //Turns off tone
+ digitalWrite(ledPinBlue, LOW);
+ if (colors[lightNumber] != 3)
+ {
+ sound = true; //Turns on Sound loop
+ fail = true; //Checks to see if correct color
+ }
+ lightNumber++; //Increases counter
+ }
+ if (lightNumber == level)
+ {
+ needGenerator = true;
+ play = false;
+ level++;
+ lightNumber = 0;
+ delay(1000);
+ }
+ } //End Playing Loop
 
 if (sound == true)  //Start Sound Loop
-{ delay(500); //Delays half a second int flash = 0; //Flash counter while (flash < 3) { digitalWrite(ledPinYellow, HIGH); //Turn lights on digitalWrite(ledPinGreen, HIGH); digitalWrite(ledPinBlue, HIGH); delay(250); //Delay .25 seconds digitalWrite(ledPinYellow, LOW); //Turns light off digitalWrite(ledPinGreen, LOW); digitalWrite(ledPinBlue, LOW); delay(100); flash++; //Increases flash counter } int soundCount = 0; //Sound counter while(soundCount < 13) { tone(buzzer, notes[soundCount]); //Plays note delay(83); //Delays 1/12 second soundCount++; //Increases count } delay(917); //Delays one second noTone(buzzer); //Turns off sound
+{
+ delay(500); //Delays half a second
+ int flash = 0; //Flash counter
+ while (flash < 3)
+ { 
+digitalWrite(ledPinYellow, HIGH); //Turn lights on
+ digitalWrite(ledPinGreen, HIGH);
+ digitalWrite(ledPinBlue, HIGH);
+ delay(250); //Delay .25 seconds
+ digitalWrite(ledPinYellow, LOW); //Turns light off
+ digitalWrite(ledPinGreen, LOW);
+ digitalWrite(ledPinBlue, LOW);
+ delay(100);
+ flash++; //Increases flash counter
+ }
+ int soundCount = 0; //Sound counter
+ while(soundCount < 13)
+ {
+ tone(buzzer, notes[soundCount]); //Plays note
+ delay(83); //Delays 1/12 second
+ soundCount++; //Increases count
+ }
+ delay(917); //Delays one second
+ noTone(buzzer); //Turns off sound
 sound = false; //Turns off Sound loop
-} //End Sound Loop resetState = digitalRead(resetPin); if (resetState == LOW) { needGenerator = true; //Controls color generator loop play = false; //Controls when the game is played lightNumber = 0; //Color counter level = 1; //Number of colors for each level fail = false; //Controls Playing loop sound = false; //Controls Sound loop } } //End Loop()
-
+}  //End Sound Loop
+}  //End Loop()
+ 
 
 ***
 
