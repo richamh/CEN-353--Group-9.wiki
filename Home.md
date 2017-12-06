@@ -1,4 +1,4 @@
-\|-SCHEMATIC file:///Users/michaelamoah/Downloads/Screenshot%20(13)%20(3).png
+![](https://mail.google.com/mail/u/0/?ui=2&ik=c699f1cad1&view=fimg&th=1602a200778f1fbc&attid=0.1&disp=emb&attbid=ANGjdJ9UTSmp9dKZfFEjcFy6uoI6juIwfwBZzM7yJrsySnJn3d23hQOQ0iab9nMrMcv2cZ5p4wwam134XRVf6l6WmUr05-HX4ZoMlC6Vuseci1BHtgTBI8P09rjoXh4&sz=s0-l75-ft&ats=1512535241484&rm=1602a200778f1fbc&zw&atsh=1)\|-SCHEMATIC file:///Users/michaelamoah/Downloads/Screenshot%20(13)%20(3).png
 
 -PARTS LIST: 
 3 LED, 6  Resistors( 3 (330) resistors and 3 (1k) resistors),1 Arduino Uno ,1  Bread Board ,20 wires connected,1 Buzzer,1 USB,  3 Buttons
