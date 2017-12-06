@@ -1,3 +1,4 @@
+-SCHEMATIC file:///Users/michaelamoah/Downloads/Screenshot%20(13)%20(3).png
 
 -PARTS LIST: 
 3 LED, 6  Resistors( 3 (330) resistors and 3 (1k) resistors),1 Arduino Uno ,1  Bread Board ,20 wires connected,1 Buzzer,1 USB,  3 Buttons
